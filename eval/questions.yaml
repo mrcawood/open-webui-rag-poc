@@ -1,0 +1,54 @@
+# Phase 4 RAG Eval: 10 fixed questions with expected key facts
+# Used to measure retrieval hit rate and spot hallucinations.
+# Answer keys: at least one of the "expected" substrings should appear in the response.
+
+questions:
+  - id: 1
+    query: "What is the launch date of Project Phoenix?"
+    expected: ["March 2024"]
+    source: project-phoenix-overview.md
+
+  - id: 2
+    query: "Who is the CEO of Acme Corp?"
+    expected: ["Marcus Webb"]
+    source: acme-corp-profile.md
+
+  - id: 3
+    query: "What port does the local development API run on?"
+    expected: ["3000", "port 3000"]
+    source: api-reference.md
+
+  - id: 4
+    query: "What is the monthly price of the Professional tier?"
+    expected: ["$99", "99"]
+    source: product-catalog.md
+
+  - id: 5
+    query: "How long is the password reset link valid?"
+    expected: ["24 hours", "24 hour"]
+    source: faq.md
+
+  - id: 6
+    query: "How often are encryption keys rotated?"
+    expected: ["90 days", "every 90"]
+    source: security-policy.md
+
+  - id: 7
+    query: "When did the Austin office open?"
+    expected: ["September 2022", "Sept 2022"]
+    source: office-locations.md
+
+  - id: 8
+    query: "How many paid holidays does the company observe per year?"
+    expected: ["15", "fifteen"]
+    source: employee-handbook.md
+
+  - id: 9
+    query: "What is the Enterprise tier SLA uptime percentage?"
+    expected: ["99.9", "99.9%"]
+    source: sla.md
+
+  - id: 10
+    query: "What is the maximum file size for document upload?"
+    expected: ["50 MB", "50MB"]
+    source: technical-specs.md

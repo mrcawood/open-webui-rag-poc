@@ -1,0 +1,18 @@
+# Plan A: Open WebUI + host Ollama
+# Ollama runs natively in WSL2 (GPU); Open WebUI uses host network to reach it.
+
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui
+    network_mode: host
+    volumes:
+      - open-webui-data:/app/backend/data
+    environment:
+      - OLLAMA_BASE_URL=http://127.0.0.1:11434
+      # KV cache optimization: RAG context in system message for faster follow-ups
+      - RAG_SYSTEM_CONTEXT=True
+    restart: unless-stopped
+
+volumes:
+  open-webui-data: {}

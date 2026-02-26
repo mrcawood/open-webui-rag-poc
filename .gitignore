@@ -1,0 +1,14 @@
+# Raw data exports (large, may contain PII)
+data/raw/*.tar
+data/raw/*.tar.gz
+data/raw/*.tbz
+data/raw/*.zip
+
+# Extracted exports (mail, chat logs, etc. — PII)
+data/raw/**/*.mbox
+data/raw/**/*.mbox.*
+
+# Processed/sanitized outputs (optional; uncomment if not committing)
+# data/processed/
+# data/sanitized/
+
